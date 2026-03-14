@@ -24,9 +24,31 @@ class randomizerObject{
         list.splice(CURRENT_NUMBER, 1);
         return list;
     }
+    inputSeparator(list){
+        let listSeparated;
+        listSeparated = list.split(',');
+        return listSeparated;
+    }
+}
+class DOMObject{
+    constructor(randomizerObject){
+        const randomizer = new randomizerObject();
+        const formData = document.querySelector('#formInput');
+        let list, string, listRandomized;
+        //console.log(randomizer.inputSeparator('1,2,3'));
+        //console.log(randomizer.randomizer(['A','B','C']));
+        formData.addEventListener('submit', (e)=>{
+            formInput = new FormData(formData);
+            string = formInput.get('inputList');
+            list = randomizer.inputSeparator(string);
+            listRandomized = randomizer.randomizer(list);
+            console.log(listRandomized);
+            e.preventDefault();
+        });
+    }
+
 }
 
-const randomizer = new randomizerObject();
+const dom = new DOMObject(randomizerObject);
 
-console.log(randomizer.randomizer(['A','B','C']));
 
